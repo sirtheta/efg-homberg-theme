@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.3...v1.2.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* update the theme from GitHub releases ([bb87483](https://github.com/sirtheta/efg-homberg-theme/commit/bb8748327803ff1e5877fc33fdae36526b368af5))
+
 ## [1.2.3](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.2...v1.2.3) (2026-12-26)
 
 
