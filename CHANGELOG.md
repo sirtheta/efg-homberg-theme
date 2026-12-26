@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.5](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.4...v1.2.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* clean up the theme and make update checks more reliable ([9452733](https://github.com/sirtheta/efg-homberg-theme/commit/945273353fd9185227e9453c37bd80a50919da44))
+* filter the song list while typing ([3e6da29](https://github.com/sirtheta/efg-homberg-theme/commit/3e6da293cacdee4b845a394152f69aefc9108b37))
+
 ## [1.2.4](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.3...v1.2.4) (2026-12-26)
 
 
