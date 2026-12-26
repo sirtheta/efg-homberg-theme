@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.1...v1.2.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* list only pages and posts in the sitemap ([25c5a78](https://github.com/sirtheta/efg-homberg-theme/commit/25c5a78df89998ae0f4e20dd9eaeb36f621743c1))
+
 ## 1.2.1 (2026-12-26)
 
 
