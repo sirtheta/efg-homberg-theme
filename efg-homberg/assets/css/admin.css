@@ -1,0 +1,17 @@
+.efg-fields { display: grid; gap: 16px; padding: 8px 0; }
+.efg-fields--two { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.efg-field { display: block; border: 0; margin: 0; padding: 0; min-width: 0; }
+.efg-field > span:first-child, .efg-field > legend { display: block; font-weight: 600; margin-bottom: 4px; }
+.efg-field > input, .efg-file input { width: 100%; }
+.efg-field small { display: block; margin-top: 4px; color: #646970; }
+.efg-file { display: flex; gap: 8px; }
+.efg-file .button { flex: none; }
+.efg-checks { columns: 200px; max-height: 220px; overflow: auto; border: 1px solid #c3c4c7; border-radius: 4px; padding: 8px 12px; }
+.efg-checks label { display: block; padding: 2px 0; }
+.efg-image { display: inline-block; }
+.efg-image__preview img { display: block; width: 180px; height: 100px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
+.efg-slides { list-style: none; margin: 8px 0; }
+.efg-slide { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; padding: 12px; margin: 0 0 8px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.efg-slide__fields { flex: 1 1 240px; display: grid; gap: 8px; }
+.efg-slide__fields input { display: block; width: 100%; }
+.efg-slide__actions { display: flex; gap: 4px; }

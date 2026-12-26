@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"layout": { "contentSize": "1120px" },
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "blau", "name": "Blau", "color": "#3bafda" },
+				{ "slug": "dunkelblau", "name": "Dunkelblau", "color": "#0f6285" },
+				{ "slug": "tinte", "name": "Tinte", "color": "#1d2b33" },
+				{ "slug": "hellblau", "name": "Hellblau", "color": "#eaf5fa" },
+				{ "slug": "weiss", "name": "Weiss", "color": "#ffffff" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "manrope", "name": "Manrope", "fontFamily": "Manrope, system-ui, sans-serif",
+					"fontFace": [ { "fontFamily": "Manrope", "fontWeight": "200 800", "fontStyle": "normal", "src": [ "file:./assets/fonts/Manrope-VariableFont_wght.woff2" ] } ]
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": { "color": { "background": "#0f6285", "text": "#ffffff" }, "border": { "radius": "6px" } }
+		}
+	}
+}

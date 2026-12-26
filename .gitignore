@@ -1,0 +1,6 @@
+# Website-Backups, Lizenzdateien des alten Themes, einmalige Skripte
+.local/
+
+# Erzeugt von GitHub Actions
+*.zip
+*.sql

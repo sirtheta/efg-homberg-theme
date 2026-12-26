@@ -1,0 +1,17 @@
+@font-face { font-family: Manrope; src: url("../fonts/Manrope-VariableFont_wght.woff2") format("woff2"); font-weight: 200 800; }
+body { padding: 0 24px; color: #1d2b33; font: 400 17px/1.65 Manrope, system-ui, sans-serif; }
+a { color: #0f6285; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.event-list, .sermon-list, .people { margin: 0; padding: 0; list-style: none; }
+.event-item, .sermon-item { display: grid; grid-template-columns: 68px 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #d8e3e8; }
+.event-item h3, .sermon-item h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.date-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; background: #eaf5fa; border-radius: 8px; color: #0f6285; line-height: 1.15; font-weight: 700; }
+.date-tile__day { font-size: 1.7rem; }
+.date-tile__month { font-size: .85rem; }
+.meta { margin: 0; color: #52646e; font-size: .95rem; }
+.eyebrow { margin: 0; color: #0f6285; font-weight: 600; }
+.sermon-feature { padding: 1.5rem; background: #eaf5fa; border-radius: 8px; }
+.icon { width: 1.15em; height: 1.15em; vertical-align: -.2em; margin-right: .4rem; }
+.player { width: 100%; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
+.person__photo { display: grid; place-items: center; aspect-ratio: 1; background: #eaf5fa; border-radius: 8px; overflow: hidden; }
