@@ -26,7 +26,4 @@ Bibelvers des Tages. Voraussetzung: WordPress 7.2 und PHP 8.5.
 
 Die Version steht nur in `efg-homberg/style.css` und wird automatisch angepasst.
 
-## Aufbau
-
-- `efg-homberg/` – das Theme. Was wo liegt, steht in `efg-homberg/readme.txt`.
-- `.local/` – Backups, altes Theme und einmalige Skripte. Bleibt auf diesem PC und gehört nicht auf GitHub.
+Das Theme liegt in `efg-homberg/`. Was man wo bearbeitet, steht in `efg-homberg/readme.txt`.
