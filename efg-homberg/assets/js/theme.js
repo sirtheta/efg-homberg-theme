@@ -70,6 +70,39 @@
 		document.querySelectorAll( 'audio' ).forEach( ( audio ) => audio !== event.target && audio.pause() );
 	}, true );
 
+	/* Filter the song list while typing. Without JavaScript the form searches on the server. */
+	document.querySelectorAll( '.songs' ).forEach( ( list ) => {
+		const form = list.querySelector( '.search-form' );
+		const input = form?.elements.song;
+		if ( ! input ) return;
+		let timer, request;
+		const search = async () => {
+			request = new AbortController();
+			const { signal } = request;
+			const url = new URL( form.action );
+			const term = input.value.trim();
+			if ( term ) url.searchParams.set( 'song', term );
+			try {
+				const response = await fetch( url, { signal } );
+				if ( ! response.ok ) return;
+				const html = await response.text();
+				const found = new DOMParser().parseFromString( html, 'text/html' ).querySelector( '.songs' );
+				if ( ! found || signal.aborted ) return;
+				list.querySelector( '.meta' ).textContent = found.querySelector( '.meta' ).textContent;
+				list.querySelectorAll( '.song, .pagination' ).forEach( ( element ) => element.remove() );
+				list.append( ...found.querySelectorAll( '.song, .pagination' ) );
+				history.replaceState( history.state, '', url );
+			} catch {
+				// Aborted or offline: the list stays as it is and the submit button still works.
+			}
+		};
+		input.addEventListener( 'input', () => {
+			clearTimeout( timer );
+			request?.abort();
+			timer = setTimeout( search, 250 );
+		} );
+	} );
+
 	/* Lightbox */
 	const pictures = 'main a[href$=".jpg" i], main a[href$=".jpeg" i], main a[href$=".png" i], main a[href$=".webp" i]';
 	document.addEventListener( 'click', ( event ) => {

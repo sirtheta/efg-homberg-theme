@@ -46,7 +46,7 @@ function efg_songs(): string {
 	$pages    = (int) ceil( count( $songs ) / $per_page );
 	$page     = max( 1, min( $pages, absint( $_GET['liste'] ?? 1 ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
 	$html     = sprintf(
-		'<form class="search-form" method="get" action="%s"><label><span class="screen-reader-text">Song suchen</span><input type="search" name="song" value="%s" placeholder="Titel oder Textzeile"></label><button type="submit" class="button">Suchen</button></form><p class="meta">%s</p>',
+		'<form class="search-form" method="get" action="%s"><label><span class="screen-reader-text">Song suchen</span><input type="search" name="song" value="%s" placeholder="Titel oder Textzeile"></label><button type="submit" class="button">Suchen</button></form><p class="meta" role="status">%s</p>',
 		esc_url( get_permalink() ),
 		esc_attr( $search ),
 		esc_html( 1 === count( $songs ) ? '1 Song' : count( $songs ) . ' Songs' )
