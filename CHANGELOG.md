@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.2...v1.2.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* load maps and videos without a click ([da54712](https://github.com/sirtheta/efg-homberg-theme/commit/da54712e321e51d483dec54865c63275b01336b1))
+
 ## [1.2.2](https://github.com/sirtheta/efg-homberg-theme/compare/v1.2.1...v1.2.2) (2026-12-26)
 
 
