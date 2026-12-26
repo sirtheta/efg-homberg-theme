@@ -1,5 +1,5 @@
 <?php
-/** Termin-, Predigt- und Personenarchive als Listen, alles Übrige als Karten. */
+/** Event, sermon and speaker archives as lists, everything else as cards. */
 $efg_term = is_tax() ? get_queried_object() : null;
 $efg_slug = $efg_term ? $efg_term->slug : '';
 if ( is_post_type_archive( 'event' ) || is_tax( 'event-category' ) ) {

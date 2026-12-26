@@ -1,5 +1,5 @@
 <?php
-/** Karte für Beiträge, Suchergebnisse und Archive. */
+/** Card for posts, search results and archives. */
 $efg_type = get_post_type();
 $efg_meta = get_the_date();
 if ( 'event' === $efg_type ) {

@@ -1,5 +1,5 @@
 <?php
-/** Grundfunktionen, Dateien, Menüs, Widget-Bereiche, Einstellungen. */
+/** Theme supports, assets, menus, widget areas, settings. */
 defined( 'ABSPATH' ) || exit;
 
 function efg_setup() {
@@ -71,7 +71,7 @@ function efg_customize( WP_Customize_Manager $customize ) {
 }
 add_action( 'customize_register', 'efg_customize' );
 
-/** Menüpunkte ohne Adresse, die nur ein Untermenü öffnen, werden zu echten Schaltflächen. */
+/** Menu items without a URL that only open a submenu become real buttons. */
 function efg_menu_toggle( $output, $item, $depth, $args ) {
 	if ( 'primary-menu' !== ( $args->theme_location ?? '' ) || ! in_array( 'menu-item-has-children', (array) $item->classes, true ) || $depth ) {
 		return $output;
@@ -93,19 +93,19 @@ function efg_login_logo() {
 add_action( 'login_head', 'efg_login_logo' );
 add_filter( 'login_headerurl', 'home_url' );
 
-/** Nach automatischen Plugin- und Theme-Updates nur dann eine Mail, wenn eines fehlgeschlagen ist. */
+/** After automatic plugin and theme updates, send a mail only if one has failed. */
 function efg_mail_failed_updates_only( bool $send, array $results ): bool {
 	return array_any( $results, fn( $update ) => true !== $update->result );
 }
 add_filter( 'auto_plugin_update_send_email', 'efg_mail_failed_updates_only', 10, 2 );
 add_filter( 'auto_theme_update_send_email', 'efg_mail_failed_updates_only', 10, 2 );
 
-add_filter( 'comments_open', '__return_false' ); // Die Website hat keine Kommentare.
+add_filter( 'comments_open', '__return_false' ); // The site has no comments.
 
 add_filter( 'excerpt_length', fn() => 28 );
 add_filter( 'excerpt_more', fn() => ' …' );
 
-/** Kleine Symbole ohne Icon-Schrift. */
+/** Small icons without an icon font. */
 function efg_icon( string $name ): string {
 	$paths = array(
 		'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',

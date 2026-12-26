@@ -1,9 +1,9 @@
 <?php
-/** «Duplizieren» in den Übersichten: legt eine Kopie als Entwurf an. */
+/** «Duplizieren» link in the admin lists: creates a copy as a draft. */
 defined( 'ABSPATH' ) || exit;
 
 function efg_duplicate_link( array $actions, WP_Post $post ): array {
-	if ( current_user_can( 'edit_post', $post->ID ) && in_array( $post->post_type, array( 'page', 'post', 'event', 'sermon', 'speaker' ), true ) ) {
+	if ( current_user_can( 'edit_post', $post->ID ) && in_array( $post->post_type, EFG_CONTENT_TYPES, true ) ) {
 		$url = wp_nonce_url( admin_url( "admin.php?action=efg_duplicate&post=$post->ID" ), "efg_duplicate_$post->ID" );
 		$actions['efg_duplicate'] = '<a href="' . esc_url( $url ) . '">Duplizieren</a>';
 	}
@@ -25,7 +25,7 @@ function efg_duplicate() {
 		wp_die( esc_html( $copy->get_error_message() ) );
 	}
 	foreach ( get_post_meta( $id ) as $key => $values ) {
-		// Ohne Bearbeitungssperren und Kalenderverknüpfung des Termin-Imports.
+		// Skip edit locks and the calendar link of the event import plugin.
 		if ( preg_match( '/^(_edit_|_wp_old_|_cei_)/', $key ) ) {
 			continue;
 		}

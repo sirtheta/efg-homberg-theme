@@ -1,8 +1,8 @@
 <?php
-/** Termine: Abfragen, Datumsangaben, Listen und Kalenderdatei. */
+/** Events: queries, dates, lists and calendar file. */
 defined( 'ABSPATH' ) || exit;
 
-/** Liest «2027-01-03 09:30» und das ältere «03-01-2027 09:30» in der Zeitzone der Website. */
+/** Reads «2027-01-03 09:30» and the older «03-01-2027 09:30» in the time zone of the site. */
 function efg_parse_date( $value ): ?DateTimeImmutable {
 	$value = is_string( $value ) ? trim( $value ) : '';
 	if ( '' === $value ) {
@@ -21,7 +21,7 @@ function efg_event_times( int $id ): array {
 	}
 	$all_day = $start && '00:00' === $start->format( 'H:i' ) && in_array( $end->format( 'H:i' ), array( '00:00', '23:59' ), true );
 	if ( $all_day && '00:00' === $end->format( 'H:i' ) ) {
-		// «7. Februar 00:00 bis 8. Februar 00:00» meint einen Tag, nicht zwei.
+		// «7 February 00:00 to 8 February 00:00» means one day, not two.
 		$end = $end > $start ? $end->modify( '-1 minute' ) : $end->setTime( 23, 59 );
 	}
 	return compact( 'start', 'end', 'all_day' );
@@ -31,7 +31,7 @@ function efg_date( DateTimeImmutable $date, string $format ): string {
 	return (string) wp_date( $format, $date->getTimestamp(), wp_timezone() );
 }
 
-/** «Sonntag, 09:30 – 11:00» beziehungsweise der Zeitraum bei mehrtägigen Terminen. */
+/** «Sonntag, 09:30 – 11:00», or the date range for events over several days. */
 function efg_event_time_label( array $times ): string {
 	[ 'start' => $start, 'end' => $end, 'all_day' => $all_day ] = $times;
 	if ( $start->format( 'Ymd' ) !== $end->format( 'Ymd' ) ) {
@@ -47,8 +47,8 @@ function efg_event_time_label( array $times ): string {
 }
 
 /**
- * Alle veröffentlichten Termine, die am oder nach $from enden, nach Beginn sortiert.
- * imic_event_frequency_end enthält immer das Enddatum als JJJJ-MM-TT und lässt sich darum in der Datenbank vergleichen.
+ * All published events ending on or after $from, sorted by start.
+ * imic_event_frequency_end always holds the end date as YYYY-MM-DD, so the database can compare it.
  */
 function efg_query_events( string $category = '', string $from = '' ): array {
 	$args = array(
@@ -86,7 +86,7 @@ function efg_past_events( int $number, string $category = '' ): array {
 	return array_slice( array_reverse( $events ), 0, $number );
 }
 
-/** @param string $month JJJJ-MM */
+/** @param string $month YYYY-MM */
 function efg_month_events( string $month, string $category = '' ): array {
 	$first = new DateTimeImmutable( "$month-01", wp_timezone() );
 	$next  = $first->modify( '+1 month' );
@@ -121,13 +121,13 @@ function efg_event_list( array $events, string $empty = 'Zurzeit sind keine Term
 	return $events ? '<ul class="event-list">' . implode( '', array_map( 'efg_event_item', $events ) ) . '</ul>' : '<p class="empty">' . esc_html( $empty ) . '</p>';
 }
 
-/** Link zur Seite mit dem Kalender-Template, falls vorhanden. */
+/** Link to the page using the calendar template, if there is one. */
 function efg_calendar_url(): string {
 	$pages = get_posts( array( 'post_type' => 'page', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_wp_page_template', 'meta_value' => 'template-event.php' ) );
 	return $pages ? (string) get_permalink( $pages[0] ) : '';
 }
 
-/* ---------- Kalenderdatei (.ics) ---------- */
+/* ---------- Calendar file (.ics) ---------- */
 
 function efg_ics_text( string $text ): string {
 	return addcslashes( str_replace( "\r", '', html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) ), "\\,;\n" );
@@ -150,7 +150,7 @@ function efg_event_ics( int $id ): string {
 	$lines[] = 'END:VEVENT';
 	$lines[] = 'END:VCALENDAR';
 
-	// Zeilen über 75 Bytes müssen umbrochen werden, ohne Umlaute zu zerteilen.
+	// Lines over 75 bytes have to be folded without splitting multibyte characters.
 	$folded = array_map( function ( $line ) { return implode( "\r\n ", preg_split( '/(?<=\G.{36})/us', $line, -1, PREG_SPLIT_NO_EMPTY ) ); }, $lines );
 	return implode( "\r\n", $folded ) . "\r\n";
 }

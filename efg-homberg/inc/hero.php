@@ -1,5 +1,5 @@
 <?php
-/** Titelbereich: Bilderfolge (Startseite) oder Titelbild mit Überschrift. */
+/** Hero: slider (front page) or banner image with heading. */
 defined( 'ABSPATH' ) || exit;
 
 const EFG_HERO_WIDTH = 2880;
@@ -9,7 +9,7 @@ function efg_slides( int $post_id ): array {
 	return get_post_meta( $post_id, '_efg_slides', true ) ?: array();
 }
 
-/** Titelbild: eigenes Bild, sonst das Standardbild des Inhaltstyps. */
+/** Banner: own image, otherwise the default image of the post type. */
 function efg_banner_id( int $post_id = 0, string $type = '' ): int {
 	if ( $post_id ) {
 		$own = (int) get_post_meta( $post_id, 'imic_header_image', true );
@@ -22,8 +22,8 @@ function efg_banner_id( int $post_id = 0, string $type = '' ): int {
 }
 
 /**
- * Grosses Bild, scharf auch auf hochauflösenden Bildschirmen. Einige Originale sind über 8 MB schwer.
- * Fehlt die passende Fassung noch, erscheint die nächstkleinere und nie das Original.
+ * Large image, sharp on high-resolution screens too. Some originals are larger than 8 MB.
+ * While the right size is missing, the next smaller one is shown, never the original.
  */
 function efg_hero_image( int $id, bool $first = true ): string {
 	$meta  = wp_get_attachment_metadata( $id );
@@ -38,7 +38,7 @@ function efg_hero_image( int $id, bool $first = true ): string {
 		set_transient( "efg_hero_$id", 1, DAY_IN_SECONDS );
 		wp_schedule_single_event( time(), 'efg_resize_hero', array( $id ) );
 	}
-	// Das Bild füllt die Fläche. Ist es im Verhältnis breiter als diese, zählt die Höhe von 58vh.
+	// The image covers the area. If it is wider in proportion, the height of 58vh counts.
 	$ratio = $width ? round( 58 * $width / max( 1, (int) $meta['height'] ) ) : 100;
 	return wp_get_attachment_image(
 		$id,
@@ -90,7 +90,7 @@ function efg_hero_banner( string $title, int $image = 0, string $subtitle = '' )
 	efg_breadcrumb();
 }
 
-/** Titelbereich der gerade angezeigten Seite. */
+/** Hero of the current page. */
 function efg_hero() {
 	if ( is_singular() ) {
 		$id     = get_queried_object_id();
@@ -129,9 +129,9 @@ function efg_hero() {
 	}
 }
 
-/* ---------- Grosse Bilder im Hintergrund verkleinern ---------- */
+/* ---------- Resize large images in the background ---------- */
 
-/** Erzeugt nur die fehlenden Fassungen und lässt alle vorhandenen Dateien in Ruhe. */
+/** Creates only the missing sizes and leaves all existing files alone. */
 function efg_resize_hero( int $id ) {
 	$file = get_attached_file( $id );
 	$meta = wp_get_attachment_metadata( $id );
@@ -152,5 +152,5 @@ function efg_resize_hero( int $id ) {
 add_action( 'efg_resize_hero', 'efg_resize_hero' );
 
 add_filter( 'max_srcset_image_width', fn() => EFG_HERO_WIDTH );
-// «sizes=auto» kennt den Zuschnitt der Titelbilder nicht und würde auf Handys zu kleine Bilder laden.
+// «sizes=auto» does not know how hero images are cropped and would load images that are too small on phones.
 add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );

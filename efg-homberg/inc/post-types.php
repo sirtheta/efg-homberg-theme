@@ -1,11 +1,13 @@
 <?php
 /**
- * Termine, Predigten und Personen.
+ * Events, sermons and people.
  *
- * Namen, Kategorien und Adressen entsprechen dem alten Theme. So bleiben alle Inhalte,
- * alle Links und das Plugin «Veranstaltungs-Import» ohne Anpassung gültig.
+ * Names, categories and URLs match the old theme, so all content, all links
+ * and the plugin «Veranstaltungs-Import» keep working unchanged.
  */
 defined( 'ABSPATH' ) || exit;
+
+const EFG_CONTENT_TYPES = array( 'page', 'post', 'event', 'sermon', 'speaker' );
 
 function efg_register_types() {
 	$types = array(
@@ -62,7 +64,7 @@ function efg_register_types() {
 }
 add_action( 'init', 'efg_register_types' );
 
-/* Übersicht im Admin: Termine und Predigten nach ihrem eigenen Datum statt nach dem Erfassungsdatum. */
+/* Admin lists: show and sort events and sermons by their own date instead of the publishing date. */
 
 function efg_date_field( string $type ): string {
 	return array( 'event' => 'imic_event_start_dt', 'sermon' => 'imic_sermon_date' )[ $type ] ?? '';

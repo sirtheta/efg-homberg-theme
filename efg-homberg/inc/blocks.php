@@ -1,5 +1,5 @@
 <?php
-/** Blöcke «Termine», «Predigten» und «Personen» für den WordPress-Editor. */
+/** Editor blocks for events, sermons and people. */
 defined( 'ABSPATH' ) || exit;
 
 function efg_block_definitions(): array {
@@ -47,7 +47,7 @@ function efg_register_blocks() {
 				'attributes'            => $attributes,
 				'supports'              => array( 'html' => false ),
 				'editor_script_handles' => array( 'efg-blocks' ),
-				'render_callback'       => function ( $a ) use ( $block, $name ) {
+				'render_callback'       => function ( $a ) use ( $block ) {
 					$a['number'] = max( 1, (int) $a['number'] );
 					return '<div ' . get_block_wrapper_attributes() . '>' . $block['render']( $a ) . '</div>';
 				},

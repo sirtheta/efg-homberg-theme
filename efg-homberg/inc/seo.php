@@ -1,8 +1,6 @@
 <?php
-/** Titel, Beschreibung, Vorschau beim Teilen, Sitemap und Brotkrumen. */
+/** Title, description, share preview, sitemap and breadcrumb. */
 defined( 'ABSPATH' ) || exit;
-
-const EFG_SEO_TYPES = array( 'page', 'post', 'event', 'sermon', 'speaker' );
 
 function efg_seo_meta( string $key ): string {
 	return is_singular() ? (string) get_post_meta( get_queried_object_id(), "_efg_seo_$key", true ) : '';
@@ -107,7 +105,7 @@ add_filter( 'wp_robots', 'efg_seo_robots' );
 
 /* ---------- Sitemap ---------- */
 
-/** Nur Seiten und Beiträge. Termine, Predigten, Personen und Kategorien finden Suchmaschinen über die Links. */
+/** Pages and posts only. Search engines find events, sermons, people and categories through links. */
 add_filter( 'wp_sitemaps_add_provider', fn( $provider, $name ) => 'posts' === $name ? $provider : false, 10, 2 );
 add_filter( 'wp_sitemaps_post_types', fn( $types ) => array_intersect_key( $types, array_flip( array( 'page', 'post' ) ) ) );
 
@@ -117,7 +115,7 @@ function efg_seo_sitemap_query( array $args ): array {
 }
 add_filter( 'wp_sitemaps_posts_query_args', 'efg_seo_sitemap_query' );
 
-/** Suchmaschinen kennen noch die frühere Adresse der Sitemap. */
+/** Search engines still know the former sitemap URL. */
 function efg_seo_old_sitemap() {
 	if ( is_404() && '/sitemap.xml' === wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ) {
 		wp_safe_redirect( home_url( '/wp-sitemap.xml' ), 301 );
@@ -126,7 +124,7 @@ function efg_seo_old_sitemap() {
 }
 add_action( 'template_redirect', 'efg_seo_old_sitemap', 1 );
 
-/* ---------- Eingabe ---------- */
+/* ---------- Meta box ---------- */
 
 function efg_seo_box( WP_Post $post ) {
 	wp_nonce_field( 'efg_meta', 'efg_nonce' );
@@ -135,9 +133,9 @@ function efg_seo_box( WP_Post $post ) {
 	efg_field( 'Beschreibung', efg_text_input( 'seo_description', (string) get_post_meta( $post->ID, '_efg_seo_description', true ), 'type="text" maxlength="200"' ), 'Ein bis zwei Sätze. Leer lassen für den Anfang des Textes.' );
 	printf( '<label><input type="checkbox" name="efg[seo_noindex]" value="1"%s> Nicht in Suchmaschinen anzeigen</label></div>', checked( (bool) get_post_meta( $post->ID, '_efg_seo_noindex', true ), true, false ) );
 }
-add_action( 'add_meta_boxes', fn() => add_meta_box( 'efg_seo', 'Suchmaschinen', 'efg_seo_box', EFG_SEO_TYPES, 'normal', 'low' ) );
+add_action( 'add_meta_boxes', fn() => add_meta_box( 'efg_seo', 'Suchmaschinen', 'efg_seo_box', EFG_CONTENT_TYPES, 'normal', 'low' ) );
 
-/* ---------- Brotkrumen ---------- */
+/* ---------- Breadcrumb ---------- */
 
 function efg_breadcrumb() {
 	$object = get_queried_object();

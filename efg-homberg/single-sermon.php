@@ -2,7 +2,8 @@
 get_header();
 while ( have_posts() ) :
 	the_post();
-	$efg_id = get_the_ID();
+	$efg_id     = get_the_ID();
+	$efg_people = efg_sermon_speakers( $efg_id );
 	?>
 	<article <?php post_class( 'entry entry--aside' ); ?>>
 		<div class="entry__main">
@@ -15,9 +16,9 @@ while ( have_posts() ) :
 			<dl>
 				<dt><?php echo efg_icon( 'calendar' ); // phpcs:ignore ?>Datum</dt>
 				<dd><?php echo esc_html( efg_date( efg_sermon_date( $efg_id ), 'j. F Y' ) ); ?></dd>
-				<?php if ( efg_sermon_speakers( $efg_id ) ) : ?>
+				<?php if ( $efg_people ) : ?>
 					<dt><?php echo efg_icon( 'person' ); // phpcs:ignore ?>Redner</dt>
-					<?php foreach ( efg_sermon_speakers( $efg_id ) as $efg_person ) : ?>
+					<?php foreach ( $efg_people as $efg_person ) : ?>
 						<dd><a href="<?php echo esc_url( get_permalink( $efg_person ) ); ?>"><?php echo esc_html( get_the_title( $efg_person ) ); ?></a></dd>
 					<?php endforeach; ?>
 				<?php endif; ?>

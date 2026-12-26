@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Beiträge
- * Der Dateiname ist bei der Seite «Beiträge» als Vorlage gespeichert.
+ * Keep the file name: the page «Beiträge» stores it as its template.
  */
 get_header();
 $efg_page  = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );

@@ -1,5 +1,5 @@
 <?php
-/** Beitragsübersicht, Archive und Suche. */
+/** Post overview, archives and search. */
 get_header();
 if ( is_search() ) {
 	get_search_form();

@@ -1,12 +1,12 @@
 <?php
-/** Predigten, Redner und Podcast-Feed. */
+/** Sermons, speakers and podcast feed. */
 defined( 'ABSPATH' ) || exit;
 
 function efg_sermon_date( int $id ): DateTimeImmutable {
 	return efg_parse_date( get_post_meta( $id, 'imic_sermon_date', true ) ) ?? get_post_datetime( $id ) ?: current_datetime();
 }
 
-/** Predigten, neuste zuerst nach Predigtdatum. */
+/** Sermons, newest first by sermon date. */
 function efg_sermons( int $number = -1, string $category = '', int $speaker = 0 ): array {
 	$args = array( 'post_type' => 'sermon', 'post_status' => 'publish', 'posts_per_page' => -1, 'no_found_rows' => true );
 	if ( '' !== $category ) {
@@ -45,7 +45,7 @@ function efg_audio_player( string $url ): string {
 	return sprintf( '<audio class="player" controls preload="none" src="%s"></audio>', esc_url( $url ) );
 }
 
-/** Einbettungscode des Anbieters, einen Tag lang zwischengespeichert. */
+/** Embed code of the provider, cached for one day. */
 function efg_oembed( string $url ): string {
 	$key  = 'efg_embed_' . md5( $url );
 	$html = get_transient( $key );
@@ -56,7 +56,7 @@ function efg_oembed( string $url ): string {
 	return $html;
 }
 
-/** Video und Audio einer Predigt. */
+/** Video and audio of a sermon. */
 function efg_sermon_media( int $id ): string {
 	if ( post_password_required( $id ) ) {
 		return '';
@@ -91,7 +91,7 @@ function efg_sermon_downloads( int $id ): string {
 	return $links ? "<p class=\"actions\">$links</p>" : '';
 }
 
-/** Liste mit der neusten Predigt gross und allen weiteren als Zeilen. */
+/** List with the newest sermon featured and all others as rows. */
 function efg_sermon_list( array $sermons, bool $feature_first = true ): string {
 	if ( ! $sermons ) {
 		return '<p class="empty">Zurzeit sind keine Predigten vorhanden.</p>';
@@ -140,7 +140,7 @@ function efg_people_list( int $number = -1, string $category = '' ): string {
 	return $html ? "<ul class=\"people\">$html</ul>" : '<p class="empty">Zurzeit sind keine Personen eingetragen.</p>';
 }
 
-/* ---------- Podcast-Feed unter /feed/?post_type=sermon, wie bisher ---------- */
+/* ---------- Podcast feed at /feed/?post_type=sermon, as before ---------- */
 
 function efg_is_sermon_feed(): bool {
 	return is_feed() && 'sermon' === get_query_var( 'post_type' );

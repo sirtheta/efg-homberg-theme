@@ -1,10 +1,10 @@
 <?php
-/** Bibelvers des Tages, Songliste und eingebettete Videos. */
+/** Verse of the day, song list and embedded videos. */
 defined( 'ABSPATH' ) || exit;
 
-/* ---------- Bibelvers ---------- */
+/* ---------- Verse of the day ---------- */
 
-/** Holt den Vers einmal am Tag von dailyverses.net. Der Browser der Besucher ruft dort nichts ab. */
+/** Fetches the verse once a day from dailyverses.net. Visitors never contact that site. */
 function efg_verse(): string {
 	$today = wp_date( 'Y-m-d' );
 	$verse = get_option( 'efg_verse', array( 'date' => '', 'html' => '' ) );
@@ -21,9 +21,9 @@ function efg_verse(): string {
 	return $verse['html'] ?: '<div class="dailyVerses bibleText">Denn so hat Gott der Welt seine Liebe gezeigt: Er gab seinen einen und einzigartigen Sohn, damit jeder, der an ihn glaubt, nicht ins Verderben geht, sondern ewiges Leben hat.</div><div class="dailyVerses bibleVerse"><a href="https://dailyverses.net/de/johannes/3/16/neu" target="_blank" rel="noopener">Johannes 3:16</a></div>';
 }
 
-/* ---------- Songliste ---------- */
+/* ---------- Song list ---------- */
 
-/** Liest uploads/songs/songs.csv mit den Spalten Titel und Text. */
+/** Reads uploads/songs/songs.csv with the columns title and text. */
 function efg_songs(): string {
 	$file = wp_get_upload_dir()['basedir'] . '/songs/songs.csv';
 	if ( ! is_readable( $file ) ) {
@@ -63,9 +63,9 @@ function efg_songs(): string {
 add_shortcode( 'bibleverseoftheday_neu', fn() => efg_verse() );
 add_shortcode( 'wpdatatable', fn() => efg_songs() );
 
-/* ---------- Eingebettete Videos ---------- */
+/* ---------- Embedded videos ---------- */
 
-// Karten und Videos laden sofort, YouTube über die Adresse mit erweitertem Datenschutz.
+// Maps and videos load right away, YouTube through its privacy-enhanced domain.
 function efg_youtube_nocookie( $html ) {
 	return is_string( $html ) ? str_replace( 'www.youtube.com/embed', 'www.youtube-nocookie.com/embed', $html ) : $html;
 }

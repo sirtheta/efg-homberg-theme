@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Kalender
- * Der Dateiname ist bei der Kalenderseite als Vorlage gespeichert.
+ * Keep the file name: the calendar page stores it as its template.
  */
 // phpcs:disable WordPress.Security.NonceVerification
 $efg_now      = current_datetime();

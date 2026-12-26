@@ -1,5 +1,5 @@
 ( function () {
-	/* Menü */
+	/* Menu */
 	const nav = document.querySelector( '.site-nav' );
 	const navToggle = document.querySelector( '.nav-toggle' );
 	const setOpen = ( button, open ) => {
@@ -35,7 +35,7 @@
 	} );
 	nav?.querySelector( '.site-search' )?.addEventListener( 'toggle', ( event ) => event.target.open && ! navToggle?.offsetParent && event.target.querySelector( 'input' ).focus() );
 
-	/* Bilderfolge auf der Startseite */
+	/* Front page slider */
 	document.querySelectorAll( '[data-slider]' ).forEach( ( slider ) => {
 		const track = slider.querySelector( '.hero__track' );
 		const slides = [ ...track.children ];
@@ -50,7 +50,7 @@
 		window.addEventListener( 'resize', () => track.scrollTo( { left: current() * track.clientWidth, behavior: 'auto' } ) );
 	} );
 
-	/* Predigten direkt in der Liste abspielen, immer nur eine */
+	/* Play sermons right in the list, one at a time */
 	document.addEventListener( 'click', ( event ) => {
 		const link = event.target.closest( '[data-audio]' );
 		if ( ! link ) return;
@@ -70,7 +70,7 @@
 		document.querySelectorAll( 'audio' ).forEach( ( audio ) => audio !== event.target && audio.pause() );
 	}, true );
 
-	/* Bilder gross ansehen */
+	/* Lightbox */
 	const pictures = 'main a[href$=".jpg" i], main a[href$=".jpeg" i], main a[href$=".png" i], main a[href$=".webp" i]';
 	document.addEventListener( 'click', ( event ) => {
 		const link = event.target.closest( pictures );

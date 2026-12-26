@@ -45,7 +45,7 @@
 		}
 	} );
 
-	// Neuer Termin: Das Ende folgt dem Beginn mit 1,5 Stunden Abstand, bis es von Hand gesetzt wird.
+	// New event: the end follows the start by 1.5 hours until it is set by hand.
 	const start = document.querySelector( '[name="efg[start]"]' );
 	const end = document.querySelector( '[name="efg[end]"]' );
 	if ( start && end && ! end.value ) {

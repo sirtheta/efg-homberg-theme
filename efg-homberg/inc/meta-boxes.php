@@ -1,12 +1,12 @@
 <?php
-/** Eingabemasken für Termine, Predigten, Personen und Titelbilder. */
+/** Meta boxes for events, sermons, people and hero images. */
 defined( 'ABSPATH' ) || exit;
 
 function efg_add_meta_boxes() {
 	add_meta_box( 'efg_event', 'Wann und wo', 'efg_event_box', 'event', 'normal', 'high' );
 	add_meta_box( 'efg_sermon', 'Predigt', 'efg_sermon_box', 'sermon', 'normal', 'high' );
 	add_meta_box( 'efg_speaker', 'Funktion', 'efg_speaker_box', 'speaker', 'normal', 'high' );
-	add_meta_box( 'efg_hero', 'Titelbereich', 'efg_hero_box', array( 'page', 'post', 'event', 'sermon', 'speaker' ), 'normal' );
+	add_meta_box( 'efg_hero', 'Titelbereich', 'efg_hero_box', EFG_CONTENT_TYPES, 'normal' );
 }
 add_action( 'add_meta_boxes', 'efg_add_meta_boxes' );
 
@@ -115,7 +115,7 @@ function efg_save_meta( int $id, WP_Post $post ) {
 	if ( ! isset( $_POST['efg_nonce'], $_POST['efg'] ) || ! wp_verify_nonce( sanitize_key( $_POST['efg_nonce'] ), 'efg_meta' ) || ! is_array( $_POST['efg'] ) ) {
 		return;
 	}
-	// Nur das Formular dieses Beitrags speichern, nicht Kopien, die andere Plugins im selben Aufruf anlegen.
+	// Save only the form of this post, not copies other plugins create in the same request.
 	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $id ) || (int) ( $_POST['post_ID'] ?? 0 ) !== $id || ! current_user_can( 'edit_post', $id ) ) {
 		return;
 	}

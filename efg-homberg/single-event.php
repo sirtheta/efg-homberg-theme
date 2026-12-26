@@ -4,6 +4,7 @@ while ( have_posts() ) :
 	the_post();
 	$efg_times   = efg_event_times( get_the_ID() );
 	$efg_address = (string) get_post_meta( get_the_ID(), 'imic_event_address2', true );
+	$efg_all_url = efg_calendar_url();
 	?>
 	<article <?php post_class( 'entry entry--aside' ); ?>>
 		<?php if ( has_post_thumbnail() || '' !== trim( get_the_content() ) ) : ?>
@@ -30,8 +31,8 @@ while ( have_posts() ) :
 			<?php if ( $efg_times['start'] && $efg_times['end'] >= current_datetime() ) : ?>
 				<a class="button" href="<?php echo esc_url( add_query_arg( 'ics', '1', get_permalink() ) ); ?>" rel="nofollow">In Kalender speichern</a>
 			<?php endif; ?>
-			<?php if ( efg_calendar_url() ) : ?>
-				<a class="button button--quiet" href="<?php echo esc_url( efg_calendar_url() ); ?>">Alle Termine</a>
+			<?php if ( $efg_all_url ) : ?>
+				<a class="button button--quiet" href="<?php echo esc_url( $efg_all_url ); ?>">Alle Termine</a>
 			<?php endif; ?>
 		</aside>
 	</article>

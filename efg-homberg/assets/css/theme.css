@@ -18,7 +18,7 @@
 	--header: 84px;
 }
 
-/* ---------- Grundlagen ---------- */
+/* ---------- Basics ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
@@ -61,7 +61,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .button--quiet:hover { background: var(--blue-pale); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-/* ---------- Kopf und Menü ---------- */
+/* ---------- Header and menu ---------- */
 
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
@@ -117,7 +117,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .search-form label { flex: 1; min-width: 0; }
 .site-main > .container > .search-form { margin-bottom: 2.5rem; }
 
-/* ---------- Titelbereich ---------- */
+/* ---------- Hero ---------- */
 
 .hero { position: relative; overflow: hidden; background: var(--blue-deep); color: #fff; }
 .hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -136,7 +136,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .breadcrumb { padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: .9rem; }
 .breadcrumb a { color: inherit; }
 
-/* ---------- Inhalt ---------- */
+/* ---------- Content ---------- */
 
 .entry :is(p, ul, ol, dl, blockquote, h2, h3, h4) { max-width: 70ch; }
 .entry :is(.event-list, .sermon-list, .people, .cards, .blocks-gallery-grid, .tnp *, form *) { max-width: none; }
@@ -151,8 +151,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .entry > iframe, .entry p > iframe, .textwidget iframe, .wp-block-html > iframe { display: block; width: 100%; }
 .entry p:has(> iframe) { max-width: none; }
 .more { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
-.entry--aside { display: grid; gap: var(--gap); align-items: start; }
-.entry--person { display: grid; gap: var(--gap); align-items: start; }
+.entry--aside, .entry--person { display: grid; gap: var(--gap); align-items: start; }
 .entry__portrait { width: 100%; max-width: 340px; }
 .facts { padding: 1.5rem; background: var(--blue-pale); border-radius: var(--radius); }
 .facts dl { margin: 0 0 1.25rem; }
@@ -168,7 +167,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 	.entry--person:has(.entry__portrait) { grid-template-columns: 320px minmax(0, 1fr); }
 }
 
-/* ---------- Termine ---------- */
+/* ---------- Events ---------- */
 
 .event-list, .sermon-list, .people, .cards, .filter { margin: 0; padding: 0; list-style: none; }
 .event-item { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
@@ -192,7 +191,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .filter [aria-current] { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
 .filter [aria-current]:hover { background: var(--blue-deep); }
 
-/* ---------- Predigten ---------- */
+/* ---------- Sermons ---------- */
 
 .player { display: block; width: 100%; margin: 0 0 1.25rem; }
 .embed--video iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; }
@@ -207,7 +206,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .play:hover { background: var(--blue-deep); color: #fff; }
 .play--none { border-color: transparent; }
 
-/* ---------- Personen und Karten ---------- */
+/* ---------- People and cards ---------- */
 
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem 1.5rem; }
 .person a { text-decoration: none; }
@@ -228,7 +227,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .post-navigation { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .post-navigation .nav-links { display: flex; justify-content: space-between; gap: 2rem; }
 
-/* ---------- Songs, fremde Inhalte, Bilder ---------- */
+/* ---------- Songs, galleries, lightbox ---------- */
 
 .songs > .meta { margin: 1.25rem 0 .75rem; }
 .song { border-bottom: 1px solid var(--line); }
@@ -248,7 +247,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .lightbox [data-step="-1"] { left: 1rem; }
 .lightbox [data-step="1"] { right: 1rem; }
 
-/* ---------- Blöcke und Plugins ---------- */
+/* ---------- Blocks and plugins ---------- */
 
 .widget-title { margin-bottom: 1.1rem; }
 .wp-block-columns { gap: var(--gap); margin-bottom: clamp(2rem, 5vw, 4rem); }
@@ -271,7 +270,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .site-main .tnp-subscription .tnp-privacy-field label { font-weight: 400; }
 .site-main .tnp-subscription input.tnp-submit { width: auto; background: var(--blue-deep); color: #fff; border-radius: 6px; }
 
-/* ---------- Fusszeile ---------- */
+/* ---------- Footer ---------- */
 
 .site-footer { background: var(--footer); color: #d5dfe4; font-size: 1rem; }
 .site-footer__inner { display: grid; gap: var(--gap); padding: clamp(2.5rem, 5vw, 4rem) 0 2.5rem; }
@@ -280,4 +279,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .site-footer__bottom { padding: 1.25rem 0 1.75rem; border-top: 1px solid rgb(255 255 255 / .15); font-size: .92rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-@media print { .site-header, .site-footer, 
+@media print { .site-header, .site-footer, .breadcrumb, .player, .embed, .facts .button { display: none; } }
