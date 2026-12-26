@@ -107,7 +107,9 @@ add_filter( 'wp_robots', 'efg_seo_robots' );
 
 /* ---------- Sitemap ---------- */
 
-add_filter( 'wp_sitemaps_add_provider', fn( $provider, $name ) => 'users' === $name ? false : $provider, 10, 2 );
+/** Nur Seiten und Beiträge. Termine, Predigten, Personen und Kategorien finden Suchmaschinen über die Links. */
+add_filter( 'wp_sitemaps_add_provider', fn( $provider, $name ) => 'posts' === $name ? $provider : false, 10, 2 );
+add_filter( 'wp_sitemaps_post_types', fn( $types ) => array_intersect_key( $types, array_flip( array( 'page', 'post' ) ) ) );
 
 function efg_seo_sitemap_query( array $args ): array {
 	$args['meta_query'][] = array( 'key' => '_efg_seo_noindex', 'compare' => 'NOT EXISTS' );
