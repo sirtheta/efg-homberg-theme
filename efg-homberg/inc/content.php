@@ -1,5 +1,5 @@
 <?php
-/** Bibelvers des Tages, Songliste und fremde Inhalte erst nach einem Klick. */
+/** Bibelvers des Tages, Songliste und eingebettete Videos. */
 defined( 'ABSPATH' ) || exit;
 
 /* ---------- Bibelvers ---------- */
@@ -63,42 +63,11 @@ function efg_songs(): string {
 add_shortcode( 'bibleverseoftheday_neu', fn() => efg_verse() );
 add_shortcode( 'wpdatatable', fn() => efg_songs() );
 
-/* ---------- Fremde Inhalte erst nach einem Klick ---------- */
+/* ---------- Eingebettete Videos ---------- */
 
-function efg_embed_service( string $host, string $path ): string {
-	return match ( true ) {
-		str_contains( $host, 'google.' ) && str_starts_with( $path, '/maps' ) => 'Google Maps',
-		str_contains( $host, 'youtube' ) => 'YouTube',
-		str_contains( $host, 'vimeo' ) => 'Vimeo',
-		str_contains( $host, 'soundcloud' ) => 'SoundCloud',
-		default => $host,
-	};
+// Karten und Videos laden sofort, YouTube über die Adresse mit erweitertem Datenschutz.
+function efg_youtube_nocookie( $html ) {
+	return is_string( $html ) ? str_replace( 'www.youtube.com/embed', 'www.youtube-nocookie.com/embed', $html ) : $html;
 }
-
-function efg_ask_before_embeds( $html ) {
-	if ( ! is_string( $html ) || false === stripos( $html, '<iframe' ) || is_admin() || is_feed() || wp_is_serving_rest_request() ) {
-		return $html;
-	}
-	return preg_replace_callback(
-		'#<iframe\b[^>]*\ssrc=(["\'])(.*?)\1[^>]*>.*?</iframe>#is',
-		function ( $match ) {
-			$url  = html_entity_decode( $match[2] );
-			$host = (string) wp_parse_url( $url, PHP_URL_HOST );
-			// Der Reservationskalender lädt bewusst sofort. Das steht in der Datenschutzerklärung.
-			if ( in_array( $host, array( '', 'calendar.google.com', wp_parse_url( home_url(), PHP_URL_HOST ) ), true ) ) {
-				return $match[0];
-			}
-			$service = efg_embed_service( $host, (string) wp_parse_url( $url, PHP_URL_PATH ) );
-			$iframe  = str_replace( 'www.youtube.com/embed', 'www.youtube-nocookie.com/embed', $match[0] );
-			return sprintf(
-				'<div class="embed-ask" data-embed="%s"><p>Dieser Inhalt kommt von %s. Beim Laden werden Daten dorthin übertragen.</p><button type="button" class="button">%s laden</button></div>',
-				htmlspecialchars( $iframe, ENT_QUOTES ), // esc_attr() liesse &quot; aus Videotiteln zu echten Anführungszeichen werden.
-				esc_html( $service ),
-				esc_html( $service )
-			);
-		},
-		$html
-	);
-}
-add_filter( 'the_content', 'efg_ask_before_embeds', 9999 );
-add_filter( 'widget_custom_html_content', 'efg_ask_before_embeds', 9999 );
+add_filter( 'the_content', 'efg_youtube_nocookie', 9999 );
+add_filter( 'widget_custom_html_content', 'efg_youtube_nocookie', 9999 );

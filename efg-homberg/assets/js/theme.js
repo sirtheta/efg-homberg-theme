@@ -70,18 +70,6 @@
 		document.querySelectorAll( 'audio' ).forEach( ( audio ) => audio !== event.target && audio.pause() );
 	}, true );
 
-	/* Karten, Kalender und Videos fremder Anbieter erst nach einem Klick laden */
-	document.addEventListener( 'click', ( event ) => {
-		const box = event.target.closest( '.embed-ask .button' )?.parentElement;
-		if ( ! box ) return;
-		// Nur einen neuen Rahmen mit bekannten Angaben bauen, nie gespeichertes HTML einsetzen.
-		const source = new DOMParser().parseFromString( box.dataset.embed || '', 'text/html' ).querySelector( 'iframe' );
-		if ( ! /^(https?:)?\/\//i.test( source?.getAttribute( 'src' ) || '' ) ) return;
-		const frame = document.createElement( 'iframe' );
-		[ 'sandbox', 'allow', 'allowfullscreen', 'referrerpolicy', 'title', 'width', 'height', 'src' ].forEach( ( name ) => source.hasAttribute( name ) && frame.setAttribute( name, source.getAttribute( name ) ) );
-		box.replaceWith( frame );
-	} );
-
 	/* Bilder gross ansehen */
 	const pictures = 'main a[href$=".jpg" i], main a[href$=".jpeg" i], main a[href$=".png" i], main a[href$=".webp" i]';
 	document.addEventListener( 'click', ( event ) => {

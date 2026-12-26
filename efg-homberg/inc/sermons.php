@@ -66,7 +66,7 @@ function efg_sermon_media( int $id ): string {
 		$url = trim( (string) get_post_meta( $id, $key, true ) );
 		if ( '' !== $url ) {
 			$embed = efg_oembed( $url );
-			$html .= $embed ? '<div class="embed' . ( 'imic_soundcloud_audio' === $key ? '' : ' embed--video' ) . '">' . efg_ask_before_embeds( $embed ) . '</div>' : sprintf( '<p><a href="%1$s">%1$s</a></p>', esc_url( $url ) );
+			$html .= $embed ? '<div class="embed' . ( 'imic_soundcloud_audio' === $key ? '' : ' embed--video' ) . '">' . efg_youtube_nocookie( $embed ) . '</div>' : sprintf( '<p><a href="%1$s">%1$s</a></p>', esc_url( $url ) );
 		}
 	}
 	$video = trim( (string) get_post_meta( $id, 'imic_mp4_video', true ) );
